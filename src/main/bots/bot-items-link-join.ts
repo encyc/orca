@@ -196,6 +196,7 @@ export class BotItemLinkJoin {
           ref: link.ref,
           latest: worker && worker.dispatchId !== link.ref ? worker.dispatchId : null,
           title: worker?.title ?? null,
+          agent: worker?.agent ?? null,
           state: read ? workerState(worker) : 'unknown',
           // A paired server's released worker also has no handle, though it ran.
           ...(worker?.startFailed && worker.host === 'local'

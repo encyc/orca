@@ -124,6 +124,8 @@ export type BotItemLinkView =
       /** The lineage's newest Dispatch, when a follow-up continued the linked one. */
       latest: string | null
       title: string | null
+      /** The worker's agent id; absent from older hosts, null when unknown. */
+      agent?: string | null
       state: BotItemWorkerState
       /** Its start failed before an agent ran, so there is no worker to open. Absent from older hosts. */
       neverStarted?: true

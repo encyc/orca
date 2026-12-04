@@ -22,6 +22,7 @@ import {
   BotItemOwnFaceProvider
 } from './BotItemActivityCard'
 import { BOT_ITEM_ACTOR, BOT_ITEM_EVENT_BODY, BotItemEventCard } from './BotItemEventCard'
+import { WorkerStartedAgentIcon } from './WorkerStartedAgentIcon'
 import type { BotItemPendingComments } from '../../../../../shared/bots/bot-item-pending-comments'
 import { botItemPendingWordsBesideAnswers } from '../../../../../shared/bots/bot-item-sent-answers'
 import { NATIVE_CHAT_QUOTE_SOURCE_PROPS } from '../../../../../shared/native-chat/input/quotes/native-chat-quote-selection'
@@ -35,9 +36,12 @@ function WorkerBody({
   const title = <b className={BOT_ITEM_ACTOR}>{entry.link.title ?? entry.link.ref}</b>
   if (entry.phase === 'started') {
     return (
-      <>
-        {t('bots.items.activity.workerStarted', 'Worker started:')} {title}
-      </>
+      <div className="flex items-start gap-2">
+        <WorkerStartedAgentIcon agent={entry.link.agent} />
+        <span className="line-clamp-2 min-w-0 flex-1 [overflow-wrap:anywhere]">
+          {t('bots.items.activity.workerStarted', 'Worker started:')} {title}
+        </span>
+      </div>
     )
   }
   const failed = entry.link.state === 'failed' || entry.link.state === 'stopped'
