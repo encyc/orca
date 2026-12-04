@@ -23764,8 +23764,7 @@
         "send": "Send"
       },
       "harnessSwitch": {
-        "pendingNextTurn": "Switches to {{agent}} for your next message",
-        "failed": "Could not switch agent"
+        "pendingNextTurn": "Switches to {{agent}} for your next message"
       }
     },
     "tab": {

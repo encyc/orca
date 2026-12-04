@@ -129,7 +129,11 @@ function HarnessSwitcherBody({
       : undefined,
     onPick: (result, close) => {
       onNotePick()
-      void harnessSwitch.switchTo(result.entry.agent, switchOptionsFromChoices(result.choices))
+      void harnessSwitch.switchTo(
+        result.entry.agent,
+        switchOptionsFromChoices(result.choices),
+        result.model.label
+      )
       onSelectPane(result.entry.agent)
       if (close) {
         onClose()
@@ -245,7 +249,7 @@ function HarnessSwitcherBody({
           search={search}
           searchSlot={railPane.searchSlot}
           onSearchQueryChange={setSearchQuery}
-          onCommit={(agent, nextOptions) => {
+          onCommit={(agent, nextOptions, modelLabel) => {
             onNotePick()
             void harnessSwitch.switchTo(agent, nextOptions, modelLabel)
           }}
